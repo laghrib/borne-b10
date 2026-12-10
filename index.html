@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculateur borne Leapmotor B10</title>
+<meta name="claude:search" content="Calculateur de borne de recharge (wallbox) pour Leapmotor B10 REEV et BEV : section et type de câble, disjoncteur, différentiel, chute de tension, puissance et temps de charge. Schéma de raccordement du compteur à la voiture et tableau de câblage des bornes. Style fiche technique d'électricien.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fiche technique d'électricien, nette et sûre
+   IDEA: la plaque de repérage d'un tableau électrique
+   PICTURE: résultat géant + schéma unifilaire vivant du compteur à la voiture
+   COLOUR and TYPE: pierre, noir, rouge brique; Schibsted Grotesk
+   LAYOUT: entrées | résultat, puis schéma | câblage, puis matériel */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pn:light-dark(#fff,#221f1c);--ink:light-dark(#141210,#eeeae4);--mut:light-dark(#5d5750,#a8a097);--ac:#c8371e;--ln:light-dark(#cfc9c1,#3a3530);--ok:light-dark(#2d6a3e,#6fbf83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(4vw,14px);max-width:1240px;margin:auto}
+h1,h2{line-height:1.05;text-wrap:balance;margin:0 0 .4em}h1{font-size:clamp(30px,5vw,48px)}h2{font-size:24px}
+.pn{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px}
+.sm{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.hd{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;justify-content:space-between;padding-bottom:0}
+.tag{background:var(--ac);color:#fff;font-weight:700;padding:4px 10px;border-radius:4px;font-size:14px;display:inline-block;margin-bottom:10px}
+</style>
+<header class="band hd"><div><span class="tag">IRVE · B10</span><h1>Calculateur borne de recharge Leapmotor B10</h1>
+<div class="sm">Câble, protections, tension, ampérage, temps de charge et schéma — valeurs indicatives (méthode NF C 15-100). L'installation doit être faite et vérifiée par un électricien qualifié.</div></div></header>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+select,input{width:100%;font:inherit;font-size:16px;padding:10px;min-height:44px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus,input:focus{outline:3px solid var(--ac);outline-offset:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:clamp(40px,8vw,68px);font-weight:700;line-height:1;white-space:nowrap}
+.big small{font-size:.4em;color:var(--mut)}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin-top:14px}
+.kv div{background:var(--pn);padding:10px 12px}.kv b{display:block;font-size:19px;white-space:nowrap}.kv span{font-size:13px;color:var(--mut)}
+.kv .w{grid-column:1/-1}
+.warn{border-left:4px solid var(--ac);padding:8px 12px;margin-top:10px;background:light-dark(#fbece8,#2e1c17);border-radius:4px;font-size:15px}
+.okm{border-left-color:var(--ok);background:light-dark(#e8f3ea,#16241a)}
+</style>
+<section class="band calc" style="padding-top:12px">
+<form class="pn" id="f" onsubmit="return false">
+<label for="car">Version de la voiture</label>
+<select id="car"><option value="reev">B10 REEV / Hybrid EV — 18,8 kWh, chargeur 6,6 kW mono</option><option value="b56">B10 électrique 56,2 kWh — chargeur 11 kW tri</option><option value="b67">B10 électrique 67,1 kWh — chargeur 11 kW tri</option></select>
+<div class="two"><div><label for="ph">Alimentation</label><select id="ph"><option value="1">Mono 230 V</option><option value="3">Tri 400 V</option></select></div>
+<div><label for="iw">Courant wallbox</label><select id="iw"><option>10</option><option>13</option><option>16</option><option>20</option><option>25</option><option selected>32</option></select></div></div>
+<div class="two"><div><label for="L">Longueur câble (m)</label><input id="L" type="number" min="1" max="200" value="15" inputmode="numeric"></div>
+<div><label for="pose">Pose du câble</label><select id="pose"><option value="enc">Encastré / sous conduit</option><option value="app">Apparent / goulotte</option><option value="ent">Enterré</option></select></div></div>
+<div class="two"><div><label for="du">Chute tension max</label><select id="du"><option value="3">3 % (conseillé)</option><option value="5">5 %</option></select></div>
+<div><label for="rdc">Wallbox avec détection DC 6 mA ?</label><select id="rdc"><option value="1">Oui (RDC-DD)</option><option value="0">Non / je sais pas</option></select></div></div>
+<div class="two"><div><label for="cal">Calibre compteur (A)</label><input id="cal" type="number" min="5" max="100" value="30" inputmode="numeric"></div>
+<div><label for="fr">Charge de → à (%)</label><div class="two"><input id="fr" type="number" min="0" max="100" value="20" aria-label="de"><input id="to" type="number" min="0" max="100" value="100" aria-label="à"></div></div></div>
+</form>
+<div class="pn" aria-live="polite">
+<div class="sm">Câble à poser</div><div class="big" id="rCab">—</div>
+<div class="kv" id="kv"></div><div id="warn"></div>
+</div>
+</section>
+
+<style>
+.sch{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.sch{grid-template-columns:minmax(0,1fr)}}
+#svg{width:100%;height:auto;display:block}
+#svg text{font-family:inherit;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #0004}
+</style>
+<section class="band sch">
+<div class="pn"><h2>Schéma de raccordement</h2><svg id="svg" viewBox="0 0 360 640" role="img" aria-label="Schéma unifilaire compteur vers voiture"></svg></div>
+<div class="pn"><h2>Câblage des bornes</h2>
+<table class="stack"><thead><tr><th>Fil</th><th>Couleur</th><th>Tableau</th><th>Borne wallbox</th></tr></thead><tbody id="wt"></tbody></table>
+<h2 style="margin-top:22px">Étapes</h2><ol id="steps" style="padding-left:1.2em;margin:0"></ol></div>
+</section>
+
+<style>.bom td:last-child{white-space:nowrap}</style>
+<section class="band"><div class="pn"><h2>Liste du matériel</h2>
+<table class="bom stack"><thead><tr><th>Élément</th><th>Caractéristique</th><th>Qté</th></tr></thead><tbody id="bom"></tbody></table>
+<p class="sm" style="margin-bottom:0">Specs voiture : B10 REEV = batterie 18,8 kWh, chargeur AC embarqué 6,6 kW ; B10 électrique = chargeur AC 11 kW (3×16 A). Intensités admissibles simplifiées (cuivre, PR, facteur de correction 0,9), ρ = 0,0225 Ω·mm²/m. À vérifier sur place.</p></div></section>
+
+<script>{
+const $=id=>document.getElementById(id);
+const CARS={reev:{bat:18.8,mono:true},b56:{bat:56.2},b67:{bat:67.1}};
+const S=[2.5,4,6,10,16,25,35];
+const IZ={enc:{1:[24,32,41,57,76,101,125],3:[21,28,36,50,68,89,110]},app:{1:[27,36,46,63,85,112,138],3:[24,32,41,57,76,96,119]},ent:{1:[29,38,47,63,81,104,125],3:[24,31,39,52,67,86,103]}};
+const STD=[10,16,20,25,32,40,50,63,80];
+const ids=['car','ph','iw','L','pose','du','rdc','cal','fr','to'];
+try{const s=JSON.parse(localStorage.getItem('b10wb')||'{}');ids.forEach(k=>{if(s[k]!=null)$(k).value=s[k]})}catch(e){}
+const f1=(x,d=1)=>x.toLocaleString('fr-FR',{maximumFractionDigits:d});
+function calc(){
+ const v={};ids.forEach(k=>v[k]=$(k).value);try{localStorage.setItem('b10wb',JSON.stringify(v))}catch(e){}
+ const car=CARS[v.car],ph=+v.ph,I=+v.iw,L=Math.max(1,+v.L||1),lim=+v.du,rdc=v.rdc==='1',cal=+v.cal||0;
+ const In=STD.find(x=>x>=I*1.25)||80;
+ let si=-1,du=0;
+ for(let i=0;i<S.length;i++){const iz=IZ[v.pose][ph][i]*0.9;const d=ph===1?2*0.0225*L*I/S[i]/230*100:Math.sqrt(3)*0.0225*L*I/S[i]/400*100;if(iz>=In&&d<=lim){si=i;du=d;break}}
+ const sec=si<0?null:S[si];
+ const comp=(ph===1?'3G':'5G')+(sec??'?');
+ const cable=(v.pose==='ent'?'U1000 R2V ':'U1000 R2V ')+comp+(sec?' mm²':'');
+ const pWb=ph===1?230*I:690*I;
+ let Ie,P;
+ if(car.mono){Ie=Math.min(I,28.7);P=230*Ie}else if(ph===1){Ie=Math.min(I,32);P=230*Ie}else{Ie=Math.min(I,16);P=690*Ie}
+ const fr=Math.min(100,Math.max(0,+v.fr||0)),to=Math.min(100,Math.max(0,+v.to||0));
+ const t=Math.max(0,car.bat*(to-fr)/100/(P/1000*0.9));
+ const dT=rdc?'Type A (ou F)':'Type B';const dIn=[25,40,63,80].find(x=>x>=In);
+ const pole=ph===1?'1P+N':'3P+N';
+ $('rCab').textContent=sec?comp+' mm²':'Trop long';
+ $('kv').innerHTML=[
+  [`${ph===1?'230 V':'400 V'} · ${I} A`,'Tension · courant wallbox'],
+  [`${f1(pWb/1000)} kW`,'Puissance max wallbox'],
+  [`${f1(P/1000)} kW`,'Puissance réelle dans la B10'],
+  [`${Math.floor(t)} h ${String(Math.round(t%1*60)).padStart(2,'0')}`,`Temps ${fr}→${to} %`],
+  [`${In} A courbe C`,`Disjoncteur ${pole}, 6 kA`],
+  [`${dIn} A 30 mA`,`Différentiel ${dT}`],
+  [sec?`${f1(du,2)} %`:'—',`Chute de tension (max ${lim} %)`],
+  [v.pose==='ent'?'Gaine TPC rouge Ø63':'Conduit ICTA Ø25+','Protection mécanique']
+ ].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')+`<div class="w"><b style="font-size:16px;white-space:normal">${cable}</b><span>Câble cuivre rigide, ${ph===1?'phase + neutre + terre':'3 phases + neutre + terre'}, longueur ${L} m</span></div>`;
+ const W=[];
+ if(!sec)W.push('Câble trop long pour 35 mm² : rapproche le tableau, baisse le courant ou fais un sous-tableau.');
+ if(car.mono&&ph===3)W.push(`La B10 REEV charge sur <b>une seule phase</b> (chargeur 6,6 kW mono) : en tri ${I} A elle ne prend que ${f1(P/1000)} kW. Le mieux pour elle : mono 32 A (≈ 6,6 kW).`);
+ if(!car.mono&&ph===1)W.push('B10 électrique en mono : max 7,4 kW. Le tri 16 A donne 11 kW.');
+ if(cal&&I>cal*0.7)W.push(`Wallbox ${I} A sur compteur ${cal} A : risque de coupure si four/clim tournent en même temps. Baisse le courant de la wallbox ou prends une wallbox avec délestage (gestion de charge).`);
+ if(ph===3)W.push('Le tri nécessite un abonnement et un compteur triphasés.');
+ W.push(`<span>Terre : résistance conseillée ≤ 100 Ω. Règle le courant max de la wallbox sur <b>${I} A</b>.</span>`);
+ $('warn').innerHTML=W.map((w,i)=>`<div class="warn${i===W.length-1?' okm':''}">${w}</div>`).join('');
+ // wiring table
+ const C={L:'#7a4a24',L1:'#7a4a24',L2:'#111',L3:'#8a8a8a',N:'#2b63c6',PE:'linear-gradient(90deg,#2e9b3e 50%,#e8d21d 50%)'};
+ const nm={L:'Marron',L1:'Marron',L2:'Noir',L3:'Gris',N:'Bleu',PE:'Vert/jaune'};
+ const fils=ph===1?['L','N','PE']:['L1','L2','L3','N','PE'];
+ $('wt').innerHTML=fils.map(k=>`<tr><td><b>${k}</b></td><td><span class="sw" style="background:${C[k]}"></span>${nm[k]}</td><td>${k==='PE'?'Barrette de terre':k==='N'?'Sortie N du disjoncteur':'Sortie '+k+' du disjoncteur'}</td><td>${k}</td></tr>`).join('');
+ $('steps').innerHTML=[
+  'Couper le disjoncteur de branchement et vérifier l\'absence de tension (VAT).',
+  `Poser ${v.pose==='ent'?'la gaine TPC rouge à 50–85 cm de profondeur avec grillage avertisseur rouge':'le conduit / goulotte'}, puis tirer le câble ${comp} mm².`,
+  `Dans le tableau : rangée dédiée → différentiel ${dIn} A 30 mA ${dT} → disjoncteur ${In} A courbe C ${pole} → parafoudre type 2 en tête.`,
+  'Raccorder les fils selon le tableau ci-dessus, serrer au couple indiqué (tournevis dynamométrique si possible).',
+  `Fixer la wallbox (IP54 minimum à l'extérieur) entre 0,9 et 1,5 m du sol, régler son courant à ${I} A.`,
+  'Mesurer la terre (≤ 100 Ω), tester le bouton du différentiel, puis faire une charge test et vérifier la chauffe des bornes.'
+ ].map(s=>`<li style="margin-bottom:6px">${s}</li>`).join('');
+ $('bom').innerHTML=[
+  ['Wallbox',`${f1(pWb/1000)} kW, ${ph===1?'mono':'tri'}, câble Type 2${rdc?', détection DC 6 mA intégrée':''}`,'1'],
+  ['Câble',cable,`${L} m`],
+  ['Disjoncteur',`${In} A courbe C, ${pole}, 6 kA`,'1'],
+  ['Interrupteur différentiel',`${dIn} A, 30 mA, ${dT}`,'1'],
+  ['Parafoudre',`Type 2, ${ph===1?'1P+N':'3P+N'}, In 20 kA`,'1'],
+  [v.pose==='ent'?'Gaine TPC rouge':'Conduit ICTA',v.pose==='ent'?'Ø63 + grillage avertisseur rouge':'Ø25 ou plus',`${L} m`],
+  ['Terre','Piquet de terre + câble cuivre 16 mm² vert/jaune (si terre absente ou > 100 Ω)','1']
+ ].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+ draw({In,dIn,dT,pole,comp:comp+' mm²',L,I,ph,P,cal});
+}
+function box(y,h,t1,t2,fill){return `<rect x="70" y="${y}" width="220" height="${h}" rx="8" fill="${fill||'var(--pn)'}" stroke="var(--ink)" stroke-width="1.5"/><text x="180" y="${y+h/2-(t2?3:-5)}" text-anchor="middle" font-size="15" font-weight="700">${t1}</text>${t2?`<text x="180" y="${y+h/2+15}" text-anchor="middle" font-size="13">${t2}</text>`:''}`}
+function draw(d){
+ const s=$('svg');const ln=(y1,y2)=>`<line x1="180" y1="${y1}" x2="180" y2="${y2}" stroke="var(--ink)" stroke-width="3"/>`;
+ s.innerHTML=
+ box(10,50,'Compteur',(d.ph===1?'Mono 230 V':'Tri 400 V')+(d.cal?' · '+d.cal+' A':''))+ln(60,82)+
+ box(82,46,'Disjoncteur de branchement')+ln(128,160)+
+ `<rect x="20" y="150" width="320" height="250" rx="10" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="6 5"/><text x="30" y="170" font-size="13" fill="var(--ac)" style="fill:var(--ac)" font-weight="700">Tableau — circuit dédié</text>`+
+ box(180,56,'Différentiel 30 mA',d.dIn+' A · '+d.dT)+ln(236,256)+
+ box(256,56,'Disjoncteur '+d.In+' A',`Courbe C · ${d.pole}`)+
+ `<line x1="70" y1="208" x2="45" y2="208" stroke="var(--ink)" stroke-width="2"/><line x1="45" y1="208" x2="45" y2="340" stroke="var(--ink)" stroke-width="2"/><rect x="28" y="330" width="120" height="50" rx="8" fill="var(--pn)" stroke="var(--ink)" stroke-width="1.5"/><text x="88" y="352" text-anchor="middle" font-size="13" font-weight="700">Parafoudre</text><text x="88" y="369" text-anchor="middle" font-size="12">Type 2</text>`+
+ `<rect x="214" y="330" width="116" height="50" rx="8" fill="var(--pn)" stroke="#2e9b3e" stroke-width="2"/><text x="272" y="352" text-anchor="middle" font-size="13" font-weight="700">Barrette PE</text><text x="272" y="369" text-anchor="middle" font-size="12">terre</text>`+
+ `<line x1="180" y1="312" x2="180" y2="470" stroke="var(--ac)" stroke-width="5"/>`+
+ `<rect x="190" y="410" width="160" height="44" rx="6" fill="var(--bg)"/><text x="196" y="428" font-size="13" font-weight="700">${d.comp}</text><text x="196" y="446" font-size="12">${d.L} m · ${d.I} A</text>`+
+ box(470,56,'Wallbox',(d.ph===1?'Mono ':'Tri ')+'· réglée '+d.I+' A')+
+ `<line x1="180" y1="526" x2="180" y2="560" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 4"/><text x="190" y="548" font-size="12">Câble Type 2</text>`+
+ box(560,56,'Leapmotor B10',(d.P/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' kW réels','light-dark(#f4dcd5,#3a211a)')+
+ `<path d="M330 355 H350 V600 H290" fill="none" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><path d="M290 498 H350" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><text x="346" y="460" font-size="12" text-anchor="end" style="fill:#2e9b3e">PE</text>`+
+ `<path d="M28 380 V630" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><path d="M14 630 H42 M18 636 H38 M23 642 H33" stroke="#2e9b3e" stroke-width="2"/><text x="36" y="620" font-size="12" style="fill:#2e9b3e">Piquet ≤ 100 Ω</text>`;
+}
+ids.forEach(k=>{$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
+calc();
+}</script>
+</body></html>
