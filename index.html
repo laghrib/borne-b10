@@ -71,7 +71,7 @@ th{font-size:13px;color:var(--mut);font-weight:600}
 .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #0004}
 </style>
 <section class="band sch">
-<div class="pn"><h2>Schéma de raccordement</h2><svg id="svg" viewBox="0 0 360 640" role="img" aria-label="Schéma unifilaire compteur vers voiture"></svg></div>
+<div class="pn"><h2>Schéma de raccordement</h2><svg id="svg" viewBox="0 0 360 680" role="img" aria-label="Schéma unifilaire compteur vers voiture"></svg></div>
 <div class="pn"><h2>Câblage des bornes</h2>
 <table class="stack"><thead><tr><th>Fil</th><th>Couleur</th><th>Tableau</th><th>Borne wallbox</th></tr></thead><tbody id="wt"></tbody></table>
 <h2 style="margin-top:22px">Étapes</h2><ol id="steps" style="padding-left:1.2em;margin:0"></ol></div>
@@ -167,7 +167,7 @@ function draw(d){
  `<line x1="180" y1="526" x2="180" y2="560" stroke="var(--ink)" stroke-width="3" stroke-dasharray="2 4"/><text x="190" y="548" font-size="12">Câble Type 2</text>`+
  box(560,56,'Leapmotor B10',(d.P/1000).toLocaleString('fr-FR',{maximumFractionDigits:1})+' kW réels','light-dark(#f4dcd5,#3a211a)')+
  `<path d="M330 355 H350 V600 H290" fill="none" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><path d="M290 498 H350" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><text x="346" y="460" font-size="12" text-anchor="end" style="fill:#2e9b3e">PE</text>`+
- `<path d="M28 380 V630" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><path d="M14 630 H42 M18 636 H38 M23 642 H33" stroke="#2e9b3e" stroke-width="2"/><text x="36" y="620" font-size="12" style="fill:#2e9b3e">Piquet ≤ 100 Ω</text>`;
+ `<path d="M28 380 V660" stroke="#2e9b3e" stroke-width="2" stroke-dasharray="6 4"/><path d="M14 660 H42 M18 666 H38 M23 672 H33" stroke="#2e9b3e" stroke-width="2"/><text x="48" y="652" font-size="12" style="fill:#2e9b3e">Piquet de terre ≤ 100 Ω</text>`;
 }
 ids.forEach(k=>{$(k).addEventListener('input',calc);$(k).addEventListener('change',calc)});
 calc();
